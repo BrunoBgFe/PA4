@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros | Café Aroma Andino</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <header>
+        <nav class="menu">
+            <div class="logo">
+                <img src="img/logo.png" alt="Logo">
+                <span>Aroma Andino</span>
+            </div>
+
+            <button type="button" class="menu-toggle"
+                aria-label="Abrir menú" aria-expanded="false">
+                ☰
+            </button>
+            <ul class="menu-principal">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html" class="sub">Nosotros</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="sobre-nosotros">
+            <div class="titulo-principal">
+                <h1>SOBRE NOSOTROS</h1>
+                <p>Conectamos productores locales de café con una experiencia cálida en nuestra cafetería.</p>
+            </div>
+            <div class="historia">
+                <img src="img/historia.jpg" alt="Productores trabajando en el cultivo de café">
+                <div class="texto-historia">
+                    <h2>Nuestra Historia</h2>
+                    <p>Nacimos con el propósito de valorar el trabajo de las familias cafetaleras y servir cada taza representando el origen del grano.</p>
+                    <p>Hoy llevamos el aroma de nuestras montañas, tradición y pasión a tu experiencia.</p>
+                    <a href="contactos.html" class="btn-visitanos">Visítanos</a>
+                </div>
+            </div>
+        </section>
+        <section class="pilares">
+            <h2>NUESTROS PILARES</h2>
+            <div class="contenedor-pilares">
+                <article class="tarjeta-pilar">
+                    <div class="icono verde"><i class="bi bi-check-circle-fill"></i></div>
+                    <h3>Calidad Constante</h3>
+                    <p>Control cuidadoso en el tueste, molienda y preparación.</p>
+                </article>
+                <article class="tarjeta-pilar">
+                    <div class="icono azul"><i class="bi bi-people-fill"></i></div>
+                    <h3>Comercio Justo</h3>
+                    <p>Relaciones directas y transparentes con agricultores.</p>
+                </article>
+                <article class="tarjeta-pilar">
+                    <div class="icono rojo"><i class="bi bi-heart-fill"></i></div>
+                    <h3>Atención Cercana</h3>
+                    <p>Un espacio tranquilo para trabajar, conversar o descansar.</p>
+                </article>
+            </div>
+        </section>
+        <section class="equipo">
+            <h2>NUESTRO EQUIPO</h2>
+            <div class="contenedor-equipo">
+                <article class="tarjeta-equipo">
+                    <img src="img/sofia.jpg" alt="Sofía Mendoza">
+                    <h3>Sofía Mendoza</h3>
+                    <p>Especialista en barismo y métodos de extracción.</p>
+                </article>
+                <article class="tarjeta-equipo">
+                    <img src="img/diego.jpg" alt="Diego Quispe">
+                    <h3>Diego Quispe</h3>
+                    <p>Tostador y catador de café de origen.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>© Café Aroma Andino — Pasión por el buen café.</p>
+    </footer>
+    <script>
+        const menu = document.querySelector(".menu");
+        const botonMenu = document.querySelector(".menu-toggle");
+        botonMenu.addEventListener("click", function () {
+        const abierto = menu.classList.toggle("menu-abierto");
+        botonMenu.setAttribute("aria-expanded", abierto);
+        botonMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+        botonMenu.textContent = abierto ? "×" : "☰";
+        });
+        document.querySelectorAll(".menu-principal a").forEach(enlace => {
+        enlace.addEventListener("click", function () {
+        menu.classList.remove("menu-abierto");
+        botonMenu.setAttribute("aria-expanded", "false");
+        botonMenu.setAttribute("aria-label", "Abrir menú");
+        botonMenu.textContent = "☰";
+        });
+        });
+        document.addEventListener("click", function (event) {
+        if (!menu.contains(event.target)) {
+        menu.classList.remove("menu-abierto");
+        botonMenu.setAttribute("aria-expanded", "false");
+        botonMenu.setAttribute("aria-label", "Abrir menú");
+        botonMenu.textContent = "☰";
+        }
+        });
+    </script>
+</body>
+</html>

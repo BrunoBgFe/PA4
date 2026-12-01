@@ -1,0 +1,1379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f8fa;
+    color: #333;
+}
+header {
+    width: 100%;
+    background-color: white;
+    border-bottom: 1px solid #e5e5e5;
+    position: relative;
+    z-index: 10;
+}
+.menu {
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 2%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    background-color: white;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-right: 45px;
+    font-weight: bold;
+    font-size: 22px;
+    color: #222;
+    white-space: nowrap;
+}
+.logo img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+.menu-principal {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    list-style: none;
+    gap: 25px;
+    flex: 1;
+}
+.menu-principal li {
+    position: relative;
+}
+.menu-principal li a {
+    display: block;
+    text-decoration: none;
+    color: #555;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 11px 0;
+    transition: 0.2s ease;
+}
+.menu-principal li a.sub {
+    color: #111;
+    font-weight: 600;
+}
+.menu-principal li a:hover {
+    color: #000;
+    font-weight: 600;
+}
+.submenu-btn {
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+    padding: 11px 0;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: 0.2s ease;
+}
+.submenu-btn:hover {
+    color: #000;
+    font-weight: 600;
+}
+.flecha {
+    margin-left: 3px;
+}
+.submenu {
+    position: relative;
+}
+.submenu-lista {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 195px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    padding: 6px 0;
+    list-style: none;
+    z-index: 100;
+}
+.submenu.mostrar .submenu-lista {
+    display: block;
+}
+.menu-principal .submenu-lista li {
+    width: 100%;
+}
+.menu-principal .submenu-lista li a {
+    display: block;
+    padding: 11px 14px;
+    color: #333;
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+.menu-principal .submenu-lista li a:hover {
+    background-color: #f3eee9;
+    color: #000;
+    font-weight: 600;
+}
+.submenu-lista li:last-child {
+    border-top: 1px solid #ddd;
+}
+.busqueda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+.busqueda input {
+    width: 235px;
+    height: 41px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    font-size: 15px;
+}
+.busqueda input:focus {
+    border-color: #198754;
+}
+.busqueda button {
+    height: 41px;
+    padding: 0 17px;
+    border: 1px solid #198754;
+    background-color: white;
+    color: #198754;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+.busqueda button:hover {
+    background-color: #198754;
+    color: white;
+}
+.banner {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+}
+.banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+main {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+.presentacion {
+    text-align: center;
+    padding: 32px 10px 20px;
+}
+.presentacion h1 {
+    font-size: 31px;
+    color: #292929;
+    margin-bottom: 12px;
+}
+.presentacion p {
+    color: #888;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+.botones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+.botones a {
+    text-decoration: none;
+    font-size: 14px;
+    padding: 11px 17px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+.btn-verde {
+    background-color: #198754;
+    color: white;
+}
+.btn-verde:hover {
+    background-color: #126b40;
+}
+.btn-blanco {
+    background-color: white;
+    border: 1px solid #aaa;
+    color: #555;
+}
+.btn-blanco:hover {
+    background-color: #e9e9e9;
+}
+.promociones {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 30px;
+    width: 100%;
+    margin: 25px auto 35px;
+}
+.tarjeta-semanal {
+    background-color: white;
+    width: 35%;
+    min-height: 165px;
+    padding: 22px;
+    text-align: center;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.icono {
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: #eeb900;
+}
+.tarjeta-semanal h3 {
+    font-size: 18px;
+    margin-bottom: 9px;
+    color: #292929;
+}
+.tarjeta-semanal p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #888;
+}
+.oferta {
+    background-color: #212529;
+    color: white;
+    width: 65%;
+    min-height: 165px;
+    padding: 21px 23px;
+    border-radius: 5px;
+}
+.oferta span {
+    font-size: 13px;
+    color: #e8bd00;
+    font-weight: bold;
+}
+.oferta h2 {
+    font-size: 24px;
+    font-weight: normal;
+    margin: 9px 0;
+}
+.oferta p {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 14px;
+    line-height: 1.6;
+}
+.opciones {
+    display: flex;
+    align-items: center;
+}
+.opciones button {
+    padding: 9px 14px;
+    background-color: transparent;
+    color: white;
+    border: 1px solid #777;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+.opciones button:first-child {
+    border-radius: 5px 0 0 5px;
+}
+.opciones button:last-child {
+    border-radius: 0 5px 5px 0;
+}
+.opciones button.activo,
+.opciones button:hover {
+    background-color: white;
+    color: #222;
+}
+.favoritos {
+    margin-bottom: 45px;
+}
+.favoritos > h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 23px;
+    color: #333;
+}
+.contenedor-cafes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+    align-items: stretch;
+}
+.cafe {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    text-align: center;
+    padding: 9px;
+    min-width: 0;
+}
+.cafe img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 3px;
+}
+.contenido {
+    padding: 15px 6px 7px;
+}
+.contenido h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+    color: #333;
+}
+.contenido p {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+.contenido a {
+    display: block;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.btn-azul {
+    background-color: #087bfa;
+    color: white;
+}
+.btn-azul:hover {
+    background-color: #0564ca;
+}
+.btn-borde {
+    border: 1px solid #087bfa;
+    color: #087bfa;
+}
+.btn-borde:hover {
+    background-color: #087bfa;
+    color: white;
+}
+.btn-celeste {
+    background-color: #12c5dc;
+    color: white;
+}
+.btn-celeste:hover {
+    background-color: #0da4b8;
+    color: white;
+}
+footer {
+    background-color: #25292d;
+    color: #ddd;
+    min-height: 60px;
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+}
+.redes {
+    display: flex;
+    gap: 12px;
+}
+.redes a {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #777;
+    padding: 7px 11px;
+    border-radius: 3px;
+}
+.redes a:hover {
+    background-color: white;
+    color: #25292d;
+}
+@media (max-width: 768px) {
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .logo {
+        margin-right: 0;
+    }
+    .menu-principal {
+        flex: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    .busqueda {
+        margin-left: 0;
+        width: 100%;
+    }
+    .busqueda input {
+        flex: 1;
+        width: auto;
+    }
+    .banner {
+        height: 210px;
+    }
+    main {
+        width: 94%;
+    }
+    .promociones {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .tarjeta-semanal,
+    .oferta {
+        width: 100%;
+    }
+    .contenedor-cafes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cafe img {
+        height: 200px;
+    }
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .menu-principal {
+        gap: 10px;
+    }
+    .menu-principal li a,
+    .submenu-btn {
+        font-size: 14px;
+    }
+    .logo {
+        font-size: 20px;
+    }
+    .banner {
+        height: 180px;
+    }
+
+    .presentacion h1 {
+        font-size: 25px;
+    }
+
+    .presentacion p {
+        font-size: 14px;
+    }
+
+    .contenedor-cafes {
+        grid-template-columns: 1fr;
+    }
+
+    .cafe img {
+        height: 220px;
+    }
+}
+body:has(.sobre-nosotros) .sobre-nosotros {
+    padding-top: 32px;
+    margin-bottom: 30px;
+}
+body:has(.sobre-nosotros) .titulo-principal {
+    text-align: center;
+    margin-bottom: 23px;
+}
+body:has(.sobre-nosotros) .titulo-principal h1 {
+    font-size: 29px;
+    color: #292929;
+    margin-bottom: 10px;
+}
+body:has(.sobre-nosotros) .titulo-principal p {
+    font-size: 14px;
+    color: #999;
+    line-height: 1.6;
+}
+
+body:has(.sobre-nosotros) .historia {
+    width: 90%;
+    margin: auto;
+    padding: 18px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+body:has(.sobre-nosotros) .historia img {
+    width: 45%;
+    height: 190px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 3px;
+    display: block;
+}
+
+body:has(.sobre-nosotros) .texto-historia {
+    flex: 1;
+}
+
+body:has(.sobre-nosotros) .texto-historia h2 {
+    font-size: 22px;
+    color: #292929;
+    margin-bottom: 12px;
+}
+
+body:has(.sobre-nosotros) .texto-historia p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+body:has(.sobre-nosotros) .btn-visitanos {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #087bfa;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 3px;
+    font-size: 14px;
+    margin-top: 4px;
+    transition: 0.3s;
+}
+
+body:has(.sobre-nosotros) .btn-visitanos:hover {
+    background-color: #0564ca;
+}
+
+body:has(.sobre-nosotros) .pilares {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+body:has(.sobre-nosotros) .pilares > h2,
+body:has(.sobre-nosotros) .equipo > h2 {
+    text-align: center;
+    font-size: 24px;
+    color: #292929;
+    margin-bottom: 18px;
+}
+
+body:has(.sobre-nosotros) .contenedor-pilares {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+body:has(.sobre-nosotros) .tarjeta-pilar {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    min-height: 135px;
+    padding: 18px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+body:has(.sobre-nosotros) .tarjeta-pilar .verde {
+    color: #198754;
+}
+
+body:has(.sobre-nosotros) .tarjeta-pilar .azul {
+    color: #087bfa;
+}
+
+body:has(.sobre-nosotros) .tarjeta-pilar .rojo {
+    color: #dc3545;
+}
+
+body:has(.sobre-nosotros) .tarjeta-pilar h3 {
+    font-size: 16px;
+    color: #292929;
+    margin-bottom: 7px;
+}
+
+body:has(.sobre-nosotros) .tarjeta-pilar p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+}
+
+body:has(.sobre-nosotros) .equipo {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+body:has(.sobre-nosotros) .contenedor-equipo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+body:has(.sobre-nosotros) .tarjeta-equipo {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    padding: 18px;
+    min-height: 180px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+body:has(.sobre-nosotros) .tarjeta-equipo img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid #198754;
+    margin-bottom: 9px;
+}
+
+body:has(.sobre-nosotros) .tarjeta-equipo h3 {
+    font-size: 15px;
+    color: #292929;
+    margin-bottom: 6px;
+}
+
+body:has(.sobre-nosotros) .tarjeta-equipo p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+}
+
+body:has(.sobre-nosotros) footer {
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    min-height: 45px;
+}
+
+@media (max-width: 768px) {
+
+    body:has(.sobre-nosotros) .menu > ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    body:has(.sobre-nosotros) .historia {
+        width: 100%;
+    }
+
+    body:has(.sobre-nosotros) .contenedor-pilares {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+
+    body:has(.sobre-nosotros) .historia {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body:has(.sobre-nosotros) .historia img {
+        width: 100%;
+        height: 190px;
+    }
+
+    body:has(.sobre-nosotros) .contenedor-pilares {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(.sobre-nosotros) .contenedor-equipo {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(.sobre-nosotros) .titulo-principal h1 {
+        font-size: 25px;
+    }
+}
+
+body:has(.pagina-contactos) main.pagina-contactos {
+    width: 82%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+body:has(.pagina-contactos) .titulo-contactos {
+    text-align: center;
+    padding: 32px 10px 20px;
+}
+
+body:has(.pagina-contactos) .titulo-contactos h1 {
+    font-size: 30px;
+    color: #292929;
+    margin-bottom: 10px;
+}
+
+body:has(.pagina-contactos) .titulo-contactos p {
+    font-size: 14px;
+    color: #999;
+    line-height: 1.6;
+}
+
+body:has(.pagina-contactos) .contenedor-contactos {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+    align-items: stretch;
+}
+
+body:has(.pagina-contactos) .formulario-contacto,
+body:has(.pagina-contactos) .informacion-contacto {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    padding: 25px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+body:has(.pagina-contactos) .formulario-contacto h2,
+body:has(.pagina-contactos) .informacion-contacto h2 {
+    font-size: 21px;
+    color: #292929;
+    margin-bottom: 16px;
+}
+
+body:has(.pagina-contactos) .campos-dobles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+body:has(.pagina-contactos) .campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+body:has(.pagina-contactos) .campo label {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 7px;
+}
+
+body:has(.pagina-contactos) .campo input,
+body:has(.pagina-contactos) .campo select,
+body:has(.pagina-contactos) .campo textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #555;
+    background-color: white;
+}
+
+body:has(.pagina-contactos) .campo input,
+body:has(.pagina-contactos) .campo select {
+    height: 42px;
+}
+
+body:has(.pagina-contactos) .campo textarea {
+    height: 105px;
+    resize: vertical;
+}
+
+body:has(.pagina-contactos) .campo input:focus,
+body:has(.pagina-contactos) .campo select:focus,
+body:has(.pagina-contactos) .campo textarea:focus {
+    border-color: #198754;
+}
+
+body:has(.pagina-contactos) .aceptar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 4px 0 16px;
+}
+
+body:has(.pagina-contactos) .aceptar input {
+    width: 13px;
+    height: 13px;
+}
+
+body:has(.pagina-contactos) .aceptar label {
+    font-size: 13px;
+    color: #777;
+}
+
+body:has(.pagina-contactos) .botones-contacto {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body:has(.pagina-contactos) .botones-contacto button {
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+body:has(.pagina-contactos) .btn-enviar {
+    background-color: #198754;
+    color: white;
+    border: 1px solid #198754;
+}
+
+body:has(.pagina-contactos) .btn-enviar:hover {
+    background-color: #126b40;
+}
+
+body:has(.pagina-contactos) .btn-limpiar {
+    background-color: white;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+body:has(.pagina-contactos) .btn-limpiar:hover {
+    background-color: #dc3545;
+    color: white;
+}
+
+body:has(.pagina-contactos) .descripcion-contacto {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+body:has(.pagina-contactos) .dato-contacto {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 11px;
+}
+
+body:has(.pagina-contactos) .dato-contacto i {
+    font-size: 11px;
+}
+
+body:has(.pagina-contactos) .dato-contacto p {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+body:has(.pagina-contactos) .ubicacion {
+    color: #dc3545;
+}
+
+body:has(.pagina-contactos) .telefono {
+    color: #087bfa;
+}
+
+body:has(.pagina-contactos) .horario {
+    color: #198754;
+}
+
+body:has(.pagina-contactos) .informacion-contacto img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 4px;
+    margin-top: 16px;
+}
+
+body:has(.pagina-contactos) footer.footer-contactos {
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    min-height: 42px;
+}
+
+@media (max-width: 768px) {
+
+    body:has(.pagina-contactos) main.pagina-contactos {
+        width: 90%;
+    }
+
+    body:has(.pagina-contactos) .contenedor-contactos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    body:has(.pagina-contactos) .campos-dobles {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    body:has(.pagina-contactos) .formulario-contacto,
+    body:has(.pagina-contactos) .informacion-contacto {
+        padding: 18px;
+    }
+
+    body:has(.pagina-contactos) .titulo-contactos h1 {
+        font-size: 25px;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 42px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    color: #333;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu {
+    min-height: 74px;
+    padding: 12px 2.5%;
+}
+
+.logo {
+    font-size: 24px;
+}
+
+.logo img {
+    width: 36px;
+    height: 36px;
+}
+
+.menu-principal li a,
+.submenu-btn {
+    font-size: 16px;
+}
+
+.busqueda input {
+    width: 255px;
+    height: 44px;
+    font-size: 16px;
+}
+
+.busqueda button {
+    height: 44px;
+    font-size: 16px;
+}
+
+.banner {
+    height: 290px;
+}
+
+main {
+    width: 90%;
+    max-width: 1300px;
+}
+
+.presentacion h1 {
+    font-size: 34px;
+}
+
+.presentacion p {
+    font-size: 16px;
+}
+
+.botones a {
+    font-size: 15px;
+    padding: 12px 19px;
+}
+
+.tarjeta-semanal h3 {
+    font-size: 19px;
+}
+
+.tarjeta-semanal p,
+.oferta p {
+    font-size: 15px;
+}
+
+.oferta h2 {
+    font-size: 26px;
+}
+
+.favoritos > h2 {
+    font-size: 27px;
+}
+
+.cafe img {
+    height: 245px;
+}
+
+.contenido h3 {
+    font-size: 18px;
+}
+
+.contenido p,
+.contenido a {
+    font-size: 15px;
+}
+
+body:has(.sobre-nosotros) .titulo-principal h1 {
+    font-size: 32px;
+}
+
+body:has(.sobre-nosotros) .titulo-principal p,
+body:has(.sobre-nosotros) .texto-historia p {
+    font-size: 15px;
+}
+
+body:has(.sobre-nosotros) .historia img {
+    height: 210px;
+}
+
+body:has(.sobre-nosotros) .texto-historia h2 {
+    font-size: 24px;
+}
+
+body:has(.sobre-nosotros) .tarjeta-pilar h3,
+body:has(.sobre-nosotros) .tarjeta-equipo h3 {
+    font-size: 17px;
+}
+
+body:has(.sobre-nosotros) .tarjeta-pilar p,
+body:has(.sobre-nosotros) .tarjeta-equipo p {
+    font-size: 14px;
+}
+
+body:has(.pagina-contactos) main.pagina-contactos {
+    width: 86%;
+    max-width: 1150px;
+}
+
+body:has(.pagina-contactos) .titulo-contactos h1 {
+    font-size: 33px;
+}
+
+body:has(.pagina-contactos) .titulo-contactos p {
+    font-size: 15px;
+}
+
+body:has(.pagina-contactos) .formulario-contacto h2,
+body:has(.pagina-contactos) .informacion-contacto h2 {
+    font-size: 23px;
+}
+
+body:has(.pagina-contactos) .campo label,
+body:has(.pagina-contactos) .campo input,
+body:has(.pagina-contactos) .campo select,
+body:has(.pagina-contactos) .campo textarea,
+body:has(.pagina-contactos) .aceptar label,
+body:has(.pagina-contactos) .descripcion-contacto,
+body:has(.pagina-contactos) .dato-contacto p {
+    font-size: 14px;
+}
+
+body:has(.pagina-contactos) .campo input,
+body:has(.pagina-contactos) .campo select {
+    height: 44px;
+}
+
+body:has(.pagina-contactos) .campo textarea {
+    height: 115px;
+}
+
+body:has(.pagina-contactos) .botones-contacto button {
+    font-size: 14px;
+    padding: 11px 16px;
+}
+
+@media (max-width: 768px) {
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+        padding: 12px 4%;
+    }
+
+    .logo {
+        order: 1;
+        margin-right: 0;
+        font-size: 22px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        order: 2;
+    }
+
+    .menu-principal {
+        display: none;
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        margin-top: 12px;
+        padding: 8px 0;
+        border-top: 1px solid #eee;
+    }
+
+    .menu.menu-abierto .menu-principal {
+        display: flex;
+    }
+
+    .menu-principal li {
+        width: 100%;
+    }
+
+    .menu-principal li a,
+    .submenu-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 13px 10px;
+        font-size: 16px;
+    }
+
+    .menu-principal li a:hover,
+    .submenu-btn:hover {
+        background-color: #f7f8fa;
+    }
+
+    .submenu-lista {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0 0 5px 14px;
+        background-color: #fafafa;
+    }
+
+    .menu-principal .submenu-lista li a {
+        white-space: normal;
+        padding: 11px 14px;
+        font-size: 14px;
+    }
+
+    .busqueda {
+        order: 4;
+        width: 100%;
+        margin: 12px 0 0;
+    }
+
+    .busqueda input {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .banner {
+        height: 230px;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .promociones {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .tarjeta-semanal,
+    .oferta {
+        width: 100%;
+    }
+
+    body:has(.sobre-nosotros) .historia {
+        width: 100%;
+    }
+
+    body:has(.pagina-contactos) main.pagina-contactos {
+        width: 92%;
+    }
+}
+
+@media (max-width: 500px) {
+    .menu {
+        padding: 10px 4%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .menu-toggle {
+        width: 42px;
+        height: 40px;
+        font-size: 23px;
+    }
+
+    .busqueda input {
+        font-size: 14px;
+    }
+
+    .busqueda button {
+        padding: 0 13px;
+        font-size: 14px;
+    }
+
+    .banner {
+        height: 190px;
+    }
+
+    .presentacion h1 {
+        font-size: 27px;
+    }
+
+    .presentacion p {
+        font-size: 15px;
+    }
+
+    .contenedor-cafes {
+        grid-template-columns: 1fr;
+    }
+
+    .cafe img {
+        height: 230px;
+    }
+
+    body:has(.sobre-nosotros) .historia {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body:has(.sobre-nosotros) .historia img {
+        width: 100%;
+        height: 200px;
+    }
+
+    body:has(.sobre-nosotros) .contenedor-pilares,
+    body:has(.sobre-nosotros) .contenedor-equipo {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(.pagina-contactos) main.pagina-contactos {
+        width: 94%;
+    }
+
+    body:has(.pagina-contactos) .campos-dobles {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.flecha {
+    display: inline-block;
+    font-size: 12px;
+    margin-left: 1px;
+    transition: none;
+    transform: none;
+}
+
+.submenu.mostrar .flecha {
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    .busqueda {
+        display: none;
+    }
+}
+
+body:has(.pagina-contactos) .campo {
+    position: relative;
+}
+
+body:has(.pagina-contactos) .campo .check-validacion {
+    display: none;
+    position: absolute;
+    right: 13px;
+    top: 35px;
+    color: #198754;
+    font-size: 17px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+body:has(.pagina-contactos) .campo.campo-valido .check-validacion {
+    display: block;
+}
+
+body:has(.pagina-contactos) .campo.campo-valido input,
+body:has(.pagina-contactos) .campo.campo-valido select,
+body:has(.pagina-contactos) .campo.campo-valido textarea {
+    border: 2px solid #b7d8ce;
+}
+
+body:has(.pagina-contactos) .campo.campo-valido input,
+body:has(.pagina-contactos) .campo.campo-valido select {
+    padding-right: 36px;
+}
+
+body:has(.pagina-contactos) .campo.campo-valido textarea {
+    padding-right: 36px;
+}
+
+body:has(.pagina-contactos) .aceptar {
+    flex-wrap: wrap;
+}
+
+body:has(.pagina-contactos) .error-terminos {
+    display: none;
+    flex-basis: 100%;
+    margin-left: 20px;
+    margin-top: 2px;
+    color: #a94442;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+body:has(.pagina-contactos) .aceptar.error-visible .error-terminos {
+    display: block;
+}
+
+body:has(.pagina-contactos) .aceptar.error-visible label {
+    color: #a94442;
+}
+
+body:has(.pagina-contactos) .aceptar.error-visible input {
+    outline: 1px solid #a94442;
+    outline-offset: 1px;
+}
+
+body:has(.pagina-contactos) .campo select + .check-validacion {
+    right: 34px;
+}
+
+body:has(.pagina-contactos) .campo.campo-valido select {
+    padding-right: 58px;
+}
